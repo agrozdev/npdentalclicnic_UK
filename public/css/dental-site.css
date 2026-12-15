@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@500;600;700&display=swap"); /* NP UNIFY fonts */
 /* NP Dental Clinic — site-specific overrides */
 
 /* Disable the heavy custom mouse cursor on touch devices to keep mobile snappy */
@@ -300,3 +301,299 @@
 .section-eyebrow { color: #0f766e; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px; }
 .lead-text { font-size: 17px; line-height: 1.7; color: #4b5563; }
 .section-spacer { padding: 80px 0; }
+
+/* ==================================================================
+   NP UNIFY — match the look of npdentalclinic.com (Dentia, gold/navy)
+   CSS-only reskin, appended last. Identical block on UK / DE / GR.
+   Remove this block (and the @import line at the top) to revert.
+   ================================================================== */
+:root {
+    --primary-color      : #10244b;   /* main-site heading navy        */
+    --secondary-color    : #faf6f0;   /* main-site cream (gold @ 10%)  */
+    --text-color         : #6b7a8c;   /* body text (a touch darker than main's #93a0af for contrast) */
+    --accent-color       : #c8a96e;   /* main-site gold                */
+    --divider-color      : #efe6d6;
+    --dark-divider-color : rgba(255, 255, 255, .12);
+    --default-font       : "Inter", Helvetica, Arial, sans-serif;
+    --np-heading-font    : "Urbanist", Helvetica, Arial, sans-serif;
+    --np-footer-bg       : #071630;
+    --np-gold-1: #9a6f22;
+    --np-gold-2: #caa24e;
+    --np-gold-3: #f4e5ad;
+    --np-gold-ink: #3c2a10;
+}
+
+/* ---- Typography ---------------------------------------------------- */
+body { font-family: var(--default-font); color: var(--text-color); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--np-heading-font); font-weight: 600; color: var(--primary-color); }
+.section-title h1 { font-size: 60px; font-weight: 600; letter-spacing: -0.027em; line-height: 1.15em; }
+.section-title h2 { font-weight: 600; letter-spacing: -0.025em; }
+.section-title p, .lead-text { color: var(--text-color); }
+
+/* eyebrow line above headings: main uses plain gold text, no icon, no caps */
+.section-title h3,
+.section-eyebrow {
+    font-family: var(--default-font);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--accent-color);
+    padding-left: 0;
+}
+.section-title h3::before { display: none; }
+
+a { color: inherit; }
+
+/* ---- Buttons: metallic gold like the main site -------------------- */
+.btn-default,
+.btn-default.btn-border,
+.contact-form button[type="submit"] {
+    font-family: var(--default-font);
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: none;
+    border-radius: 8px;
+    padding: 13px 26px;
+    color: var(--np-gold-ink);
+    background-color: var(--np-gold-2);
+    background-image: linear-gradient(120deg, var(--np-gold-1) 0%, var(--np-gold-2) 34%, var(--np-gold-3) 52%, var(--np-gold-2) 68%, var(--np-gold-1) 100%);
+    border: none;
+    box-shadow: 0 6px 18px rgba(154, 111, 34, .32), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .12);
+    transition: filter .25s ease, box-shadow .25s ease, transform .15s ease;
+}
+.btn-default:hover,
+.btn-default:focus,
+.contact-form button[type="submit"]:hover {
+    color: var(--np-gold-ink);
+    background-color: var(--np-gold-2);
+    background-image: linear-gradient(120deg, var(--np-gold-2) 0%, var(--np-gold-3) 45%, #fff6db 52%, var(--np-gold-3) 60%, var(--np-gold-2) 100%);
+    box-shadow: 0 8px 24px rgba(154, 111, 34, .4), inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(0, 0, 0, .12);
+    transform: translateY(-1px);
+}
+.btn-default::before,
+.btn-default::after { display: none; }
+
+/* secondary / outline button (e.g. "See Dental Implants") */
+.btn-default.btn-highlighted,
+.hero-content-footer .btn-default.btn-highlighted {
+    background: transparent;
+    background-image: none;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    box-shadow: none;
+    padding: 12px 25px;
+}
+.btn-default.btn-highlighted:hover {
+    background: var(--primary-color);
+    background-image: none;
+    color: #fff;
+}
+.hero-content-footer .btn-default { padding: 13px 26px; margin-right: 12px; }
+
+/* WhatsApp button keeps its own green, just the new shape */
+.btn-default.btn-whatsapp,
+.final-cta-section .btn-default.btn-whatsapp {
+    background-image: none !important;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, .3);
+}
+
+/* ---- Header: white, compact, like the main site ------------------- */
+header.main-header,
+header.main-header .header-sticky.active {
+    background-color: #fff;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .06);
+    border-bottom: 0;
+}
+.main-menu ul li a {
+    font-family: var(--default-font);
+    font-size: 15px;
+    font-weight: 600;
+    color: #1c1c1c;
+}
+.main-menu ul li a:hover,
+.main-menu ul li a:focus,
+.main-menu ul li a.active { color: var(--accent-color); }
+
+/* dropdowns: white card instead of a coloured block */
+.main-menu ul ul {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(16, 36, 75, .12);
+    min-width: 250px;
+}
+.main-menu ul ul li a { color: #1c1c1c; white-space: nowrap; }
+.main-menu ul ul li a:hover,
+.main-menu ul ul li a:focus { color: var(--accent-color); }
+
+.contact-now-box .icon-box { background-color: var(--accent-color); }
+.contact-now-box:hover .icon-box { background-color: var(--primary-color); }
+.contact-now-box-content p { color: var(--text-color); }
+.contact-now-box-content h3 { font-family: var(--default-font); font-weight: 700; }
+.slicknav_btn { background: var(--accent-color); border-radius: 8px; }
+.slicknav_menu { background: #fff; border-top: 1px solid var(--divider-color); box-shadow: 0 14px 30px rgba(16, 36, 75, .12); }
+.slicknav_nav .slicknav_row,
+.slicknav_nav li a,
+.slicknav_menu ul ul li a,
+.slicknav_arrow:after { color: #1c1c1c; font-weight: 600; }
+.slicknav_nav .slicknav_row:hover,
+.slicknav_nav li a:hover,
+.slicknav_open > a .slicknav_arrow:after { color: var(--accent-color); }
+
+/* ---- Hero: light cream like the main hero ------------------------- */
+.hero .hero-section {
+    background: linear-gradient(90deg, #fbf8f2 0%, #faf6f0 50%, #f3ebdc 100%);
+    background-size: cover;
+}
+.hero-content .section-title h1 { color: var(--primary-color); }
+.hero-content .section-title p { color: var(--text-color); }
+.hero-content-body {
+    border-top-color: rgba(16, 36, 75, .1);
+    border-bottom-color: rgba(16, 36, 75, .1);
+}
+.hero-counter-box h2 { color: var(--accent-color); font-weight: 700; }
+.hero-counter-box p { color: var(--primary-color); }
+.hero-img img,
+.hero-img figure { border-radius: 16px; }
+.company-service-rating {
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(16, 36, 75, .12);
+}
+.company-rating-icon ul li i { color: var(--accent-color); }
+
+/* ---- Inner page header: photo banner with light wash ------------- */
+.page-header {
+    position: relative;
+    background: url(../images/np-unify/page-header-bg.webp) center / cover no-repeat;
+    padding: 90px 0;
+}
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(249, 246, 238, .55);
+}
+.page-header .container { position: relative; z-index: 1; }
+.page-header-box h1 {
+    color: var(--primary-color);
+    font-weight: 600;
+    letter-spacing: -0.027em;
+    text-shadow: 0 1px 10px rgba(255, 255, 255, .85);
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(16, 36, 75, .35);
+}
+.page-header-box ol li.breadcrumb-item { color: var(--primary-color); font-weight: 600; text-shadow: 0 1px 6px rgba(255, 255, 255, .9); }
+.page-header-box ol li.breadcrumb-item a { color: #6b7a8c; font-weight: 500; }
+.page-header-box ol .breadcrumb-item + .breadcrumb-item::before { color: var(--accent-color); }
+
+/* ---- Cards / sections -------------------------------------------- */
+.featured-service-card,
+.process-step,
+.post-card {
+    border-radius: 12px;
+    border-color: #f0ebe2;
+}
+.featured-service-card:hover,
+.process-step:hover { box-shadow: 0 18px 36px rgba(154, 111, 34, .14); }
+.process-number,
+.post-card .post-link { color: var(--accent-color); }
+.process-step p,
+.featured-service-card p,
+.post-card p { color: var(--text-color); }
+
+.post-single blockquote,
+.legal-content blockquote { background: var(--secondary-color); border-left-color: var(--accent-color); color: var(--primary-color); }
+.legal-content h2 { border-bottom-color: var(--divider-color); }
+.legal-content a,
+.post-single a:not(.btn-default) { color: #9a6f22; }
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(200, 169, 110, .2);
+}
+
+/* ---- Final CTA strip: navy with gold button (was teal) ------------ */
+.final-cta-section {
+    background: linear-gradient(120deg, var(--np-footer-bg) 0%, var(--primary-color) 100%);
+}
+.final-cta-section h2 { color: #fff; }
+.final-cta-section .btn-default:not(.btn-whatsapp),
+.final-cta-section .btn-default:not(.btn-whatsapp):hover { color: var(--np-gold-ink); border: none; }
+
+/* ---- Footer: flat dark navy like the main site -------------------- */
+.main-footer {
+    background: var(--np-footer-bg);
+    background-image: none;
+}
+.main-footer,
+.about-footer-content p,
+.footer-info-box-content p,
+.footer-copyright-text p { color: rgba(255, 255, 255, .6); }
+.footer-links h3,
+.footer-contact-content h3 { font-family: var(--np-heading-font); font-size: 18px; font-weight: 600; color: #fff; }
+.footer-links ul li a,
+.footer-privacy-policy ul li a,
+.main-footer a { color: rgba(255, 255, 255, .6); }
+.footer-links ul li:hover a,
+.footer-privacy-policy ul li:hover a,
+.main-footer a:hover { color: var(--accent-color); }
+.footer-links ul li::marker { color: var(--accent-color); }
+.footer-copyright { border-top-color: rgba(255, 255, 255, .1); }
+
+/* gold logo on navy, instead of the black logo in a white box */
+.footer-logo img {
+    content: url(../images/np-unify/npdental-logo-gold-440.webp);
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    max-height: none !important;
+    width: 220px !important;
+    max-width: 100%;
+}
+
+/* ---- Cookie banner: gold instead of teal -------------------------- */
+.cookie-banner .btn-primary {
+    background: var(--np-gold-2);
+    background-image: linear-gradient(120deg, var(--np-gold-1) 0%, var(--np-gold-2) 34%, var(--np-gold-3) 52%, var(--np-gold-2) 68%, var(--np-gold-1) 100%);
+    border-color: var(--np-gold-2);
+    color: var(--np-gold-ink);
+}
+.cookie-banner .btn-primary:hover { background: var(--np-gold-2); color: var(--np-gold-ink); border-color: var(--np-gold-2); }
+.cookie-banner a.cookie-link { color: #9a6f22; }
+
+/* preloader in brand colours */
+.preloader { background-color: #fff; }
+
+@media (max-width: 991px) {
+    .section-title h1 { font-size: 40px; }
+    .page-header { padding: 60px 0; }
+}
+@media (max-width: 767px) {
+    .section-title h1 { font-size: 32px; }
+    .page-header-box h1 { font-size: 34px; }
+}
+
+/* ---- Inline-styled bits in the templates (overridden, not edited) --- */
+[style*="background:#f8fafc"] { background: var(--secondary-color) !important; }
+[style*="color:#0f766e"] { color: #9a6f22 !important; }
+[style*="background:#0f766e"] { background: var(--accent-color) !important; color: var(--np-gold-ink) !important; }
+.process-step .process-number { color: var(--accent-color); }
+.final-cta-section .btn-default:not(.btn-whatsapp) {
+    background-color: var(--np-gold-2);
+    background-image: linear-gradient(120deg, var(--np-gold-1) 0%, var(--np-gold-2) 34%, var(--np-gold-3) 52%, var(--np-gold-2) 68%, var(--np-gold-1) 100%);
+}
+.final-cta-section .btn-default:not(.btn-whatsapp):hover {
+    background-image: linear-gradient(120deg, var(--np-gold-2) 0%, var(--np-gold-3) 45%, #fff6db 52%, var(--np-gold-3) 60%, var(--np-gold-2) 100%);
+}
+
+/* purple line icons (img files) -> brand gold via filter */
+img[src$="icon-location-info.svg"],
+img[src$="icon-phone-info.svg"],
+img[src$="icon-watch-info.svg"],
+img[src$="loader.svg"] {
+    filter: brightness(0) saturate(100%) invert(72%) sepia(22%) saturate(640%) hue-rotate(359deg) brightness(91%) contrast(88%);
+}
+/* ======================= /NP UNIFY ======================= */
